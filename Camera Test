@@ -1,0 +1,26 @@
+rom picamera2.encoders import H264Encoder, Quality
+from picamera2 import Picamera2
+import time
+
+# Create a Picamera2 object
+picam2 = Picamera2()
+
+# Configure the camera for video
+# The default video configuration usually works well for the Pi Zero
+camera_config = picam2.create_video_configuration()
+picam2.configure(camera_config)
+
+# Define the encoder and filename
+encoder = H264Encoder(10000000) # Optional: set bitrate
+video_filename = 'my_video.h264' # Use .h264 for raw stream, convert to mp4 later or use ffmpeg directly
+
+# Start recording
+print(f"Recording started, saving to {video_filename}...")
+picam2.start_recording(encoder, video_filename, quality=Quality.HIGH)
+
+# Record for a specific duration (e.g., 5 seconds)
+time.sleep(5)
+
+# Stop recording
+picam2.stop_recording()
+print("Recording stopped.")
